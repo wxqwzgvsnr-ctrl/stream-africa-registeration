@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Africa Registration</title>
+    <meta name="description" content="Register for Stream Africa pre-launch. Fill your details and get your StreamPass to activate your account.">
+    <meta name="keywords" content="Stream Africa, registration, StreamPass, pre-launch, earn money">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            background: url('https://i.postimg.cc/PvNwc4ZG/first-background.png') no-repeat center center;
+            background-size: cover;
+            opacity: 0.15;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            background-color: rgba(255,255,255,0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.25);
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 25px;
+            border: 4px solid #00b894;
+        }
+
+        h2 {
+            color: #111;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background-color: #00b894;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #019875;
+        }
+
+        .instructions {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #333;
+            text-align: left;
+        }
+
+        .instructions a {
+            color: #00b894;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .bank-details {
+            background-color: #dfffe3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://i.postimg.cc/kBF1qMRx/new-logo.png" alt="Stream Africa Logo" class="logo">
+
+        <h2>Stream Africa Registration</h2>
+        <p>Fill in your details below to proceed.</p>
+
+        <form id="registrationForm">
+            <input type="text" id="fullname" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="username" placeholder="Choose Username" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+            <button type="button" onclick="submitForm()">CREATE ACCOUNT</button>
+        </form>
+
+        <div class="instructions">
+            <p>Deposit <strong>₦12,000</strong> into the following account:</p>
+            <div class="bank-details">
+                Account Name: <strong>DELIGHT UGONNA NDUKA</strong><br>
+                Account Number: <strong>2433358215</strong><br>
+                Bank: <strong>Zenith Bank</strong>
+            </div>
+            <p>Then send your payment screenshot to WhatsApp: 
+            <a href="https://wa.me/2348132415801" target="_blank">+2348132415801</a> for confirmation.</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-fill saved data if exists
+        window.onload = function(){
+            var savedData = localStorage.getItem('streamAfricaUser');
+            if(savedData){
+                var user = JSON.parse(savedData);
+                document.getElementById('fullname').value = user.fullname;
+                document.getElementById('email').value = user.email;
+                document.getElementById('username').value = user.username;
+                document.getElementById('password').value = user.password;
+            }
+        }
+
+        function submitForm(){
+            var fullname = document.getElementById('fullname').value;
+            var email = document.getElementById('email').value;
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+
+            if(!fullname || !email || !username || !password){
+                alert("Please fill all fields");
+                return;
+            }
+
+            // Save data locally
+            var userData = { fullname, email, username, password };
+            localStorage.setItem('streamAfricaUser', JSON.stringify(userData));
+
+            // Create WhatsApp pre-filled message
+            var message = `Hello Stream Africa,\n\nI want to register my account with the following details:\n\nFull Name: ${fullname}\nEmail: ${email}\nUsername: ${username}\nPassword: ${password}\n\nI have deposited ₦12,000. Please confirm.`;
+
+            // Open WhatsApp with pre-filled message
+            var whatsappLink = "https://wa.me/2348132415801?text=" + encodeURIComponent(message);
+            window.open(whatsappLink, "_blank");
+        }
+    </script>
+</body>
+</html>
